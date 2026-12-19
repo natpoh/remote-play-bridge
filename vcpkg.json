@@ -1,0 +1,17 @@
+{
+  "name": "remote-play-bridge",
+  "version": "0.1.0",
+  "dependencies": [
+    "pkgconf",
+    "openssl",
+    "opus",
+    "json-c",
+    "miniupnpc",
+    "libevent",
+    {
+      "name": "protobuf",
+      "host": true
+    }
+  ],
+  "builtin-baseline": "27c5bb0a5135fc82649f2634cf0488342fd3b058"
+}

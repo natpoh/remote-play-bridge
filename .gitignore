@@ -1,0 +1,6 @@
+vcpkg_installed/
+build/
+vcpkg_install.log
+build_log.txt
+build_pyenv/
+build_log_all.txt
