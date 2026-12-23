@@ -17,7 +17,7 @@ struct StoredPairing {
     std::string nickname;             // "PS4-298", as the console calls itself
     std::string id;                   // the console's MAC as 12 hex digits, or empty
     std::string host;                 // the address it was last seen at
-    int target = 0;                   // ChiakiTarget: 1000 = PS4 10+, 1000100 = PS5
+    int target = 0;                   // ChiakiTarget: 1000 = PS4 on system 8+, 1000100 = PS5
     std::vector<uint8_t> registKey;   // 16 bytes, padded with zeros
     std::vector<uint8_t> morning;     // 16 bytes ("rp_key" in chiaki-ng)
 

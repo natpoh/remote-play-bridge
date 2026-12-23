@@ -6,8 +6,9 @@
 #include <iphlpapi.h>
 #include <windows.h>
 
+#include <chiaki/discovery.h>
+
 #include <chrono>
-#include <cstdlib>
 #include <cstring>
 #include <sstream>
 
@@ -92,13 +93,15 @@ void SendSearch(SOCKET s, in_addr to) {
 
 int TargetFor(const FoundConsole &console) {
     if (console.type == "PS5")
-        return 1000100;   // CHIAKI_TARGET_PS5_1
-    // PS4: the target follows the firmware's major version ("14050001" = 14.05).
-    const int major = std::atoi(console.systemVersion.substr(0, 2).c_str());
-    if (major >= 10) return 1000;  // CHIAKI_TARGET_PS4_10
-    if (major >= 9) return 900;
-    if (major >= 8) return 800;
-    return 1000;
+        return CHIAKI_TARGET_PS5_1;
+    // PS4: the library's own rule. The target names a protocol version, not the
+    // system's: 10 came with system 8.00, 9 with system 7.00.
+    ChiakiDiscoveryHost host = {};
+    host.system_version = console.systemVersion.c_str();
+    host.device_discovery_protocol_version = CHIAKI_DISCOVERY_PROTOCOL_VERSION_PS4;
+    const ChiakiTarget target = chiaki_discovery_host_system_version_target(&host);
+    // An answer without a readable version: take it for a current system.
+    return target == CHIAKI_TARGET_PS4_UNKNOWN ? CHIAKI_TARGET_PS4_10 : target;
 }
 
 std::vector<FoundConsole> DiscoverConsoles(double seconds, const std::string &directHost) {
