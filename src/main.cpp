@@ -259,7 +259,11 @@ int CmdImport(const Args &a) {
 }
 
 int CmdList(const Args &a) {
-    for (const StoredPairing &p : LoadPairings(StorePath(a)))
+    bool oldForm = false;
+    const std::vector<StoredPairing> all = LoadPairings(StorePath(a), &oldForm);
+    if (oldForm)
+        SavePairings(StorePath(a), all);   // so that FlatVR's other bridge can read it
+    for (const StoredPairing &p : all)
         SendConsole("paired", p);
     JsonLine("done").Send();
     return 0;

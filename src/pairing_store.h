@@ -4,7 +4,9 @@
 // every later session needs.
 //
 // The bridge keeps them in a small text file whose path the host passes as
-// --store, one [console] block per console. It can also take over a pairing
+// --store, one [console] block per console. FlatVR's other bridge reads and
+// writes the same file, so its words are Sony's own (regist_key, rp_key) and
+// the console's type is spelled out. It can also take over a pairing
 // the chiaki-ng desktop app made (registry, see ImportChiakiPairings), so a
 // console already paired there needs no second PIN.
 #pragma once
@@ -25,7 +27,9 @@ struct StoredPairing {
     bool IsPs5() const { return target >= 1000000; }
 };
 
-std::vector<StoredPairing> LoadPairings(const std::wstring &storePath);
+// `oldForm`, when given, becomes true for a file from before rp_key and type:
+// writing it again puts it in the shared words.
+std::vector<StoredPairing> LoadPairings(const std::wstring &storePath, bool *oldForm = nullptr);
 bool SavePairings(const std::wstring &storePath, const std::vector<StoredPairing> &pairings);
 // Adds or replaces the pairing for the same console (same id, or same name
 // when either id is missing) and writes the file.

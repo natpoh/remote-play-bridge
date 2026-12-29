@@ -1,0 +1,26 @@
+remote-play-bridge 0.1.0
+=======================
+
+A windowless Remote Play client for PlayStation 4 and PlayStation 5. FlatVR runs
+it for its PlayStation page: the sign-in to PlayStation Network, the pairing,
+the picture. It is a separate program. FlatVR only starts it and reads what it
+prints and shares; it contains none of its code and does not carry the program:
+its user downloads it.
+
+Licence: GNU Affero General Public License version 3 (the LICENSE file). You may
+use, study, change and share it under that licence. THIRD-PARTY.txt has the
+licences of the libraries in it.
+
+The complete source of this very build is the tag v0.1.0 of
+
+    https://github.com/natpoh/remote-play-bridge
+
+with the library it is built on, chiaki-ng (https://github.com/chiaki-ng/chiaki-ng,
+commit 43728af2), as a submodule, and the README says how to build it. chiaki-ng
+is changed here, on 2026-12-19, only so that Microsoft's compiler can build it:
+patches/0001-msvc-no-variable-length-arrays.patch, which the build applies. A
+build of your own works with FlatVR too: put it beside FlatVR.exe, in a folder
+named remote-play-bridge.
+
+PlayStation, PS4 and PS5 are trademarks of Sony Interactive Entertainment Inc.
+This program is not made or endorsed by Sony.

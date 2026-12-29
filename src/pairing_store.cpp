@@ -111,8 +111,11 @@ std::vector<uint8_t> DecodeQtByteArray(const std::wstring &text) {
     return out;
 }
 
-std::vector<StoredPairing> LoadPairings(const std::wstring &storePath) {
+std::vector<StoredPairing> LoadPairings(const std::wstring &storePath, bool *oldForm) {
     std::vector<StoredPairing> out;
+    std::vector<std::string> types;
+    if (oldForm)
+        *oldForm = false;
     std::ifstream in(storePath, std::ios::binary);
     if (!in)
         return out;
@@ -123,6 +126,7 @@ std::vector<StoredPairing> LoadPairings(const std::wstring &storePath) {
             line.pop_back();
         if (line == "[console]") {
             out.emplace_back();
+            types.emplace_back();
             cur = &out.back();
             continue;
         }
@@ -135,12 +139,24 @@ std::vector<StoredPairing> LoadPairings(const std::wstring &storePath) {
         else if (key == "host") cur->host = value;
         else if (key == "target") cur->target = std::atoi(value.c_str());
         else if (key == "regist_key") cur->registKey = FromHex(value);
-        else if (key == "morning") cur->morning = FromHex(value);
+        else if (key == "type") types.back() = value;
+        else if (key == "rp_key") cur->morning = FromHex(value);
+        else if (key == "morning") {   // rp_key's name before it was shared
+            cur->morning = FromHex(value);
+            if (oldForm)
+                *oldForm = true;
+        }
     }
     std::vector<StoredPairing> usable;
-    for (StoredPairing &p : out)
+    for (size_t i = 0; i < out.size(); i++) {
+        StoredPairing &p = out[i];
+        // The type decides; the target is this bridge's own finer note and is
+        // missing when the other bridge wrote the file.
+        if (!types[i].empty() && (p.target == 0 || p.IsPs5() != (types[i] == "PS5")))
+            p.target = types[i] == "PS5" ? 1000100 : 1000;
         if (p.Usable())
             usable.push_back(std::move(p));
+    }
     return usable;
 }
 
@@ -153,9 +169,10 @@ bool SavePairings(const std::wstring &storePath, const std::vector<StoredPairing
              << "name=" << p.nickname << "\n"
              << "id=" << p.id << "\n"
              << "host=" << p.host << "\n"
+             << "type=" << (p.IsPs5() ? "PS5" : "PS4") << "\n"
              << "target=" << p.target << "\n"
              << "regist_key=" << ToHex(p.registKey) << "\n"
-             << "morning=" << ToHex(p.morning) << "\n";
+             << "rp_key=" << ToHex(p.morning) << "\n";
     }
     // Written beside the file and moved over it, so a crash mid-write cannot
     // leave the pairings half there.

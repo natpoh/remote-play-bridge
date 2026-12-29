@@ -47,6 +47,14 @@ remote-play-bridge stream    --store <file> [--name <console>] [--host <addr>] [
 describes the shared header and the three keyed-mutex textures the host opens
 by name on its own device.
 
+## Download
+
+[Releases](https://github.com/natpoh/remote-play-bridge/releases) has the built
+program with the licences of the libraries in it. FlatVR downloads it from there
+by a button on its PlayStation page, checks its SHA-256 and keeps it in
+`%LOCALAPPDATA%\FlatVR\remote-play-bridge`. A build of your own works with FlatVR
+as well: put it beside FlatVR.exe, in a folder named `remote-play-bridge`.
+
 ## Building
 
 Windows, Visual Studio 2022 or later with the C++ workload, and its bundled
